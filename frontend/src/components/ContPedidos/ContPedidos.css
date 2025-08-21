@@ -1,0 +1,286 @@
+/* ----------------------------------- */
+/* --- TEMA E VARIÁVEIS GLOBAIS --- */
+/* ----------------------------------- */
+:root {
+  --color-primary: #cc0000;
+  --color-primary-dark: #a30000;
+  --color-accent: #ff4d4d;
+  --color-background: #fcf9f9; /* Um branco levemente rosado */
+  --color-surface: #ffffff; /* Para os cards */
+  --color-text-primary: #212529;
+  --color-text-secondary: #6c757d;
+  --color-border: #e0e0e0;
+  
+  --status-green: #198754;
+  --status-green-bg: #e8f3ec;
+  --status-orange: #fd7e14;
+  --status-orange-bg: #fff2e7;
+  --status-red: var(--color-primary);
+  --status-red-bg: #fdeaea;
+
+  --font-family-base: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --border-radius: 8px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ----------------------------------- */
+/* --- RESET E ESTILOS DE BASE --- */
+/* ----------------------------------- */
+body {
+  margin: 0;
+  font-family: var(--font-family-base);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* ----------------------------------- */
+/* --- LAYOUT DA PÁGINA (MOBILE-FIRST) --- */
+/* ----------------------------------- */
+.pedidos-page {
+  padding: 1rem;
+}
+
+/* Estilos compartilhados para os cabeçalhos das seções */
+.novo-pedido h3,
+.meus-pedidos h3 {
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+  font-size: 1.75rem;
+}
+
+.novo-pedido p,
+.meus-pedidos p {
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+}
+
+/* ----------------------------------- */
+/* --- SEÇÃO: NOVO PEDIDO (FORMULÁRIO) --- */
+/* ----------------------------------- */
+.novo-pedido {
+  background-color: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  margin-bottom: 2rem;
+  margin-top: 3.5rem;
+}
+
+.novo-pedido form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.novo-pedido label {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  font-size: 0.9rem;
+}
+
+/* Bloco de código CORRIGIDO para texto branco */
+/* Bloco de código CORRIGIDO para fundo branco e texto preto */
+.novo-pedido input,
+.novo-pedido select {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  font-family: var(--font-family-base);
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  /* --- AJUSTES FINAIS --- */
+
+  /* 1. Fundo branco, como solicitado */
+  background-color: #ffffff; 
+  
+  /* 2. Texto preto, como solicitado */
+  color: #000000;
+
+  /* 3. Borda cinza claro padrão para contraste */
+  border: 1px solid var(--color-border); 
+}
+
+/* Estilo para o placeholder (texto de dica) */
+.novo-pedido input::placeholder {
+  color: #a9a9a9; /* Um cinza padrão para placeholders */
+}
+
+.novo-pedido input:focus,
+.novo-pedido select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(255, 77, 77, 0.25);
+}
+
+.novo-pedido button[type="submit"] {
+  padding: 0.85rem;
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius);
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.novo-pedido button[type="submit"]:hover {
+  background-color: var(--color-primary);
+}
+
+/* ----------------------------------- */
+/* --- SEÇÃO: MEUS PEDIDOS (LISTA) --- */
+/* ----------------------------------- */
+.meus-pedidos {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* ADICIONADO PARA SCROLL EM TODAS AS TELAS */
+  background-color: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  max-height: 60vh;          /* Altura máxima para telas pequenas/médias */
+  overflow-y: auto;          /* Scroll vertical se o conteúdo passar da altura */
+  padding-right: 1rem;       /* Espaço para a barra de rolagem */
+}
+
+.pedido {
+  background-color: var(--color-surface);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pedido p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.7;
+}
+
+.pedido p strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--color-text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.pedido span {
+  float: right;
+  font-size: 0.85em;
+  color: #999;
+}
+
+.pedido button {
+  align-self: flex-start;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border: none;
+  background-color: #f0f0f0;
+  color: #555;
+  cursor: default;
+}
+
+.pedido .entregue {
+  background-color: var(--status-green-bg);
+  color: var(--status-green);
+}
+.pedido .acaminho {
+  background-color: var(--status-orange-bg);
+  color: var(--status-orange);
+}
+.pedido .empreparo,
+.pedido .pago {
+  background-color: var(--status-red-bg);
+  color: var(--status-red);
+}
+
+/* ----------------------------------- */
+/* --- ESTILOS PARA DESKTOP (TABLET) --- */
+/* ----------------------------------- */
+@media (min-width: 768px) {
+  .pedidos-page {
+    max-width: 800px;
+    margin: 2.5rem auto;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow);
+  }
+
+  .novo-pedido, .meus-pedidos {
+    background-color: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .novo-pedido {
+    margin-top: 0;
+  }
+}
+
+/* ----------------------------------- */
+/* --- ESTILOS PARA DESKTOP (WIDESCREEN) --- */
+/* ----------------------------------- */
+@media (min-width: 1024px) {
+  .pedidos-page {
+    max-width: 100vw;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    padding: 3rem;
+    margin-top: 5rem;
+  }
+
+  .novo-pedido, .meus-pedidos {
+    background-color: var(--color-surface);
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border-radius: var(--border-radius);
+    margin: 0;
+  }
+
+  .meus-pedidos {
+    max-height: 75vh; /* Aumenta a altura máxima para telas maiores */
+  }
+
+  .novo-pedido h3,
+  .meus-pedidos h3 {
+    font-size: 1.5rem;
+    margin-top: 0;
+  }
+}
+
+/* ----------------------------------- */
+/* --- ESTILOS PARA TELAS MUITO GRANDES --- */
+/* ----------------------------------- */
+@media (min-width: 1440px) {
+  .pedidos-page {
+    max-width: 100vw;
+    padding: 4rem;
+    gap: 3rem;
+  }
+
+  .novo-pedido h3,
+  .meus-pedidos h3 {
+    font-size: 1.75rem;
+  }
+
+  .pedido p strong {
+    font-size: 1.2rem;
+  }
+}
